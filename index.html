@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Life RPG — 2026 Master Plan</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&family=Press+Start+2P&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0a0e17;
+  --card: #131926;
+  --card-border: #1e2a3a;
+  --accent: #f0a500;
+  --accent2: #00d4aa;
+  --red: #ff4757;
+  --green: #2ed573;
+  --blue: #3498db;
+  --text: #e0e6ed;
+  --dim: #6b7a8d;
+  --s-rank: #ffd700;
+  --a-rank: #ff8c00;
+  --b-rank: #2ed573;
+  --c-rank: #3498db;
+  --d-rank: #ff4757;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Noto Sans KR', sans-serif;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+.container { max-width: 480px; margin: 0 auto; padding: 16px; }
+
+/* Header */
+.header {
+  text-align: center;
+  padding: 32px 0 24px;
+  border-bottom: 2px solid var(--accent);
+  margin-bottom: 24px;
+}
+.header h1 {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 14px;
+  color: var(--accent);
+  letter-spacing: 2px;
+  margin-bottom: 8px;
+}
+.header .sub {
+  font-size: 13px;
+  color: var(--dim);
+}
+.header .pilot {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 6px 14px;
+  background: rgba(240,165,0,0.15);
+  border: 1px solid var(--accent);
+  border-radius: 20px;
+  font-size: 11px;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+/* Nav */
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 20px;
+  position: sticky;
+  top: 0;
+  background: var(--bg);
+  padding: 10px 0;
+  z-index: 100;
+  border-bottom: 1px solid var(--card-border);
+}
+.nav a {
+  flex: 1 1 auto;
+  min-width: 60px;
+  text-align: center;
+  padding: 8px 6px;
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: 8px;
+  color: var(--dim);
+  text-decoration: none;
+  font-size: 11px;
+  font-weight: 700;
+  transition: all .2s;
+}
+.nav a:hover, .nav a:active {
+  background: var(--accent);
+  color: var(--bg);
+  border-color: var(--accent);
+}
+
+/* Section */
+.section {
+  margin-bottom: 28px;
+  scroll-margin-top: 70px;
+}
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--card-border);
+}
+.section-title .icon { font-size: 20px; }
+.section-title h2 {
+  font-size: 16px;
+  font-weight: 900;
+  color: var(--accent);
+}
+
+/* Card */
+.card {
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 12px;
+}
+.card-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 8px;
+}
+
+/* Timeline */
+.timeline-item {
+  display: flex;
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+}
+.timeline-item:last-child { border-bottom: none; }
+.tl-time {
+  flex: 0 0 50px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent2);
+  font-family: 'Press Start 2P', monospace;
+  font-size: 9px;
+  padding-top: 3px;
+}
+.tl-content {
+  flex: 1;
+  font-size: 13px;
+}
+.tl-content .min {
+  font-size: 11px;
+  color: var(--dim);
+  margin-top: 2px;
+}
+.tl-content strong { color: var(--accent); }
+
+/* Rules */
+.rule-box {
+  background: rgba(240,165,0,0.08);
+  border-left: 3px solid var(--accent);
+  padding: 12px 14px;
+  margin: 10px 0;
+  border-radius: 0 8px 8px 0;
+  font-size: 13px;
+}
+.rule-box.danger {
+  background: rgba(255,71,87,0.08);
+  border-left-color: var(--red);
+}
+.rule-box.success {
+  background: rgba(46,213,115,0.08);
+  border-left-color: var(--green);
+}
+
+/* Exercise table */
+.ex-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+  font-size: 13px;
+}
+.ex-row:last-child { border-bottom: none; }
+.ex-name { flex: 1; }
+.ex-set { color: var(--accent2); font-weight: 700; width: 80px; text-align: right; }
+
+/* Checklist */
+.check-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+  font-size: 13px;
+}
+.check-item:last-child { border-bottom: none; }
+.check-box {
+  width: 22px; height: 22px;
+  border: 2px solid var(--dim);
+  border-radius: 6px;
+  flex-shrink: 0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all .2s;
+}
+.check-box.checked {
+  background: var(--green);
+  border-color: var(--green);
+}
+.check-box.checked::after { content: "✓"; color: #fff; font-size: 14px; font-weight: 900; }
+.check-num {
+  width: 20px;
+  height: 20px;
+  background: var(--card-border);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  color: var(--dim);
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+/* Rank badges */
+.rank { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 900; font-family: 'Press Start 2P', monospace; }
+.rank-s { background: var(--s-rank); color: #000; }
+.rank-a { background: var(--a-rank); color: #000; }
+.rank-b { background: var(--b-rank); color: #000; }
+.rank-c { background: var(--c-rank); color: #fff; }
+.rank-d { background: var(--d-rank); color: #fff; }
+
+/* Reward table */
+.reward-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+  font-size: 13px;
+}
+.reward-row:last-child { border-bottom: none; }
+
+/* Finance bar */
+.fin-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 0;
+  font-size: 13px;
+}
+.fin-row .label { color: var(--dim); }
+.fin-row .value { font-weight: 700; }
+.fin-row .value.negative { color: var(--red); }
+.fin-row .value.positive { color: var(--green); }
+
+/* Quarter milestones */
+.quarter {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 10px;
+}
+.q-item {
+  background: rgba(255,255,255,0.03);
+  border-radius: 8px;
+  padding: 10px;
+  text-align: center;
+}
+.q-item .q-label { font-size: 10px; color: var(--dim); margin-bottom: 4px; }
+.q-item .q-value { font-size: 15px; font-weight: 900; color: var(--accent); }
+.q-item .q-min { font-size: 10px; color: var(--dim); margin-top: 2px; }
+
+/* Wall poster */
+.wall-poster {
+  background: linear-gradient(135deg, #1a1a2e, #16213e);
+  border: 2px solid var(--accent);
+  border-radius: 16px;
+  padding: 20px;
+  margin: 20px 0;
+  text-align: center;
+}
+.wall-poster h3 {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 10px;
+  color: var(--accent);
+  margin-bottom: 16px;
+}
+.wall-line {
+  font-size: 13px;
+  padding: 6px 0;
+  border-bottom: 1px solid rgba(240,165,0,0.15);
+}
+.wall-line:last-child { border-bottom: none; }
+.wall-line .wl-label {
+  font-weight: 900;
+  color: var(--accent2);
+  font-size: 11px;
+}
+
+/* Footer */
+.footer {
+  text-align: center;
+  padding: 32px 0;
+  color: var(--dim);
+  font-size: 12px;
+  border-top: 1px solid var(--card-border);
+}
+
+/* 5 principles */
+.principle {
+  display: flex;
+  gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+}
+.principle:last-child { border-bottom: none; }
+.p-num {
+  flex: 0 0 28px;
+  height: 28px;
+  background: var(--red);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 900;
+  color: #fff;
+}
+.p-text { flex: 1; font-size: 13px; line-height: 1.5; }
+
+/* Spend step */
+.spend-step {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 0;
+  font-size: 14px;
+}
+.spend-step .arrow { color: var(--dim); }
+.spend-step .step-box {
+  padding: 6px 14px;
+  border-radius: 8px;
+  font-weight: 900;
+}
+.step-apr { background: rgba(255,71,87,0.15); color: var(--red); border: 1px solid var(--red); }
+.step-may { background: rgba(240,165,0,0.15); color: var(--accent); border: 1px solid var(--accent); }
+.step-jun { background: rgba(46,213,115,0.15); color: var(--green); border: 1px solid var(--green); }
+</style>
+</head>
+<body>
+<div class="container">
+
+<!-- HEADER -->
+<div class="header">
+  <h1>MY LIFE RPG</h1>
+  <div class="sub">2026 MASTER PLAN v1.0</div>
+  <div class="sub" style="margin-top:4px;">311일 데이터 기반 · 2026.03.31 작성</div>
+  <div class="pilot">🧪 4월 = PILOT MONTH</div>
+</div>
+
+<!-- NAV -->
+<div class="nav">
+  <a href="#daily">일과</a>
+  <a href="#exercise">운동</a>
+  <a href="#food">식단</a>
+  <a href="#money">돈</a>
+  <a href="#stock">주식</a>
+  <a href="#study">학습</a>
+  <a href="#check">체크</a>
+  <a href="#quarter">분기</a>
+</div>
+
+<!-- PHILOSOPHY -->
+<div class="section">
+  <div class="section-title"><span class="icon">🧠</span><h2>설계 철학</h2></div>
+  <div class="rule-box">"<strong>매일</strong>"은 실패를 설계한다 → <strong>주3회</strong>가 현실적</div>
+  <div class="rule-box">"<strong>금지</strong>"는 폭발을 설계한다 → <strong>주1회 허용</strong>이 지속 가능</div>
+  <div class="rule-box"><strong>감정 동기</strong>는 6주에 소진된다 → <strong>시스템+보상</strong>으로 대체</div>
+  <div class="rule-box success">4월은 파일럿 월. 못 지킨 날 = <strong>데이터</strong>. 4/30에 리뷰 후 v2.</div>
+</div>
+
+<!-- DAILY ROUTINE -->
+<div class="section" id="daily">
+  <div class="section-title"><span class="icon">⏰</span><h2>근무일 루틴</h2></div>
+  <div class="card">
+    <div class="card-label">오전</div>
+    <div class="timeline-item"><div class="tl-time">06:40</div><div class="tl-content">기상 → 인바디·혈압 → <strong>물 500ml</strong></div></div>
+    <div class="timeline-item"><div class="tl-time">07:00</div><div class="tl-content">중랑 25인승 버스 탑승 → <strong>수면</strong><div class="min">흔들려서 학습 불가. 잠 자기.</div></div></div>
+    <div class="timeline-item"><div class="tl-time">08:00</div><div class="tl-content">쿠팡 근무 시작<div class="min">쉬는시간 스쿼트·스트레칭</div></div></div>
+    <div class="timeline-item"><div class="tl-time">12:00</div><div class="tl-content">점심 (밥 한공기OK, 단백질 우선) + <strong>듀오링고 15분</strong></div></div>
+    <div class="timeline-item"><div class="tl-time">15:00</div><div class="tl-content">물 500ml + 구운란 1개 + PADO 확인<div class="min" style="color:var(--red);">⚠️ 매수 금지. 확인만.</div></div></div>
+  </div>
+  <div class="card">
+    <div class="card-label">퇴근 후</div>
+    <div class="timeline-item"><div class="tl-time">19:20</div><div class="tl-content">면목역 → <strong>바로 귀가</strong><div class="min" style="color:var(--red);">편의점·붕어빵·파리바게트 🚫</div></div></div>
+    <div class="timeline-item"><div class="tl-time">19:40</div><div class="tl-content">저녁 (아버지), 21시 이후 음식 금지</div></div>
+    <div class="timeline-item"><div class="tl-time">20:10</div><div class="tl-content">씻기 → 족욕 30분 + <strong>듀오링고 5분</strong></div></div>
+    <div class="timeline-item"><div class="tl-time">20:40</div><div class="tl-content"><strong>메인 타임 100분</strong><div class="min">최소 60분이라도. 요일별 배정 참조.</div></div></div>
+    <div class="timeline-item"><div class="tl-time">22:20</div><div class="tl-content">블로그 Day 기록</div></div>
+    <div class="timeline-item"><div class="tl-time">22:40</div><div class="tl-content">자유 (와우/웹소설 OK)</div></div>
+    <div class="timeline-item"><div class="tl-time">23:10</div><div class="tl-content" style="color:var(--red);font-weight:900;">📵 폰 내려놓기 알람</div></div>
+    <div class="timeline-item"><div class="tl-time">23:20</div><div class="tl-content"><strong>취침</strong> → 7시간 20분 수면</div></div>
+  </div>
+  <div class="card">
+    <div class="card-label">메인 타임 요일 배정</div>
+    <div class="ex-row"><div class="ex-name">월</div><div class="ex-set">PADO 점검</div></div>
+    <div class="ex-row"><div class="ex-name">화</div><div class="ex-set" style="color:var(--green);">🏋️ 운동 + 주식공부</div></div>
+    <div class="ex-row"><div class="ex-name">수</div><div class="ex-set">주식공부/백테스트</div></div>
+    <div class="ex-row"><div class="ex-name">목</div><div class="ex-set" style="color:var(--green);">🏋️ 운동 + 일본어</div></div>
+    <div class="ex-row"><div class="ex-name">금</div><div class="ex-set" style="color:var(--accent);">🍗 자유 + 주간리뷰</div></div>
+    <div class="ex-row"><div class="ex-name">토</div><div class="ex-set" style="color:var(--green);">🏋️ 운동 + PADO개발</div></div>
+  </div>
+</div>
+
+<!-- EXERCISE -->
+<div class="section" id="exercise">
+  <div class="section-title"><span class="icon">🏋️</span><h2>운동 (화·목·토)</h2></div>
+  <div class="rule-box">30번 시작 30번 포기(평균 1.7일) → <strong>매일 아닌 주3회</strong></div>
+  <div class="card">
+    <div class="card-label">4월 루틴 — 손목 안전 (40분)</div>
+    <div class="ex-row"><div class="ex-name">스트레칭</div><div class="ex-set">5분</div></div>
+    <div class="ex-row"><div class="ex-name">스쿼트</div><div class="ex-set">4×20회</div></div>
+    <div class="ex-row"><div class="ex-name">밴드 턱걸이</div><div class="ex-set">5×최대</div></div>
+    <div class="ex-row"><div class="ex-name">플랭크</div><div class="ex-set">3×45초</div></div>
+    <div class="ex-row"><div class="ex-name">런지</div><div class="ex-set">3×12(좌우)</div></div>
+    <div class="ex-row"><div class="ex-name">스트레칭+손목 케어</div><div class="ex-set">6분</div></div>
+  </div>
+  <div class="rule-box danger">⚠️ 파이크 푸쉬업·플란체 린·푸쉬업은 <strong>손목 진단 후 추가</strong>. 4개월 만성에 푸쉬계는 위험.</div>
+  <div class="card">
+    <div class="card-label">쿠팡 근무 중 (쉬는시간)</div>
+    <div class="ex-row"><div class="ex-name">오전: 스쿼트 + 손목 스트레칭</div><div class="ex-set">20×2</div></div>
+    <div class="ex-row"><div class="ex-name">오후: 스쿼트 + 어깨 스트레칭</div><div class="ex-set">20×2</div></div>
+    <div class="ex-row"><div class="ex-name" style="color:var(--dim);">일 합계</div><div class="ex-set">80회</div></div>
+  </div>
+</div>
+
+<!-- FOOD -->
+<div class="section" id="food">
+  <div class="section-title"><span class="icon">🍱</span><h2>식단</h2></div>
+  <div class="card">
+    <div class="card-label">근무일 (목표 ~1,715kcal)</div>
+    <div class="timeline-item"><div class="tl-time">06:40</div><div class="tl-content">물 500ml</div></div>
+    <div class="timeline-item"><div class="tl-time">08:20</div><div class="tl-content">구운란 2개 + 물 <span style="color:var(--dim);">~140kcal</span></div></div>
+    <div class="timeline-item"><div class="tl-time">12:00</div><div class="tl-content">쿠팡 식단 (밥 한공기, 단백질 우선) <span style="color:var(--dim);">~750kcal</span></div></div>
+    <div class="timeline-item"><div class="tl-time">15:00</div><div class="tl-content"><strong>구운란 1개 (기본)</strong> + 물 <span style="color:var(--dim);">~70kcal</span></div></div>
+    <div class="timeline-item"><div class="tl-time">19:40</div><div class="tl-content">저녁 (밥 한공기) <span style="color:var(--dim);">~750kcal</span></div></div>
+  </div>
+  <div class="rule-box">일 -555kcal → <strong>월 -1.5kg</strong> (느려도 지속 가능)</div>
+  <div class="card">
+    <div class="card-label">야식 규칙</div>
+    <div style="font-size:13px;">
+      <div style="padding:6px 0;">✅ <strong>금요일만</strong> 허용 (주1회)</div>
+      <div style="padding:6px 0;">✅ 상한 <strong>1만원</strong></div>
+      <div style="padding:6px 0;">🚫 나머지 6일: 21시 이후 물/차만</div>
+      <div style="padding:6px 0;color:var(--dim);">수요일 야식 유혹 64% → 공부로 방어</div>
+    </div>
+  </div>
+</div>
+
+<!-- MONEY -->
+<div class="section" id="money">
+  <div class="section-title"><span class="icon">💰</span><h2>돈</h2></div>
+  <div class="card">
+    <div class="card-label">소비 한도 (단계적 축소)</div>
+    <div class="spend-step">
+      <div class="step-box step-apr">4월<br>일 2.5만</div>
+      <div class="arrow">→</div>
+      <div class="step-box step-may">5월<br>일 2만</div>
+      <div class="arrow">→</div>
+      <div class="step-box step-jun">6월~<br>일 1.5만</div>
+    </div>
+    <div style="text-align:center;font-size:11px;color:var(--dim);margin-top:4px;">현재 일평균 5.1만원 → 70% 감축은 폭발 위험 → 단계적으로</div>
+  </div>
+  <div class="card">
+    <div class="card-label">월 현금흐름</div>
+    <div class="fin-row"><div class="label">수입 (주5일)</div><div class="value positive">+200만</div></div>
+    <div class="fin-row"><div class="label">수입 (주6일)</div><div class="value positive">+240만</div></div>
+    <div class="fin-row" style="border-top:1px solid var(--card-border);margin-top:6px;padding-top:6px;"><div class="label">아버지 생활비</div><div class="value negative">-50만</div></div>
+    <div class="fin-row"><div class="label">카드론 상환 (17.9%)</div><div class="value negative">-51만</div></div>
+    <div class="fin-row"><div class="label">기업은행 이자</div><div class="value negative">-0.8만</div></div>
+    <div class="fin-row"><div class="label">공과금</div><div class="value negative">-38만(봄)</div></div>
+    <div class="fin-row" style="border-top:1px solid var(--accent);margin-top:8px;padding-top:8px;">
+      <div class="label" style="font-weight:700;color:var(--text);">잔여 (주5/주6)</div>
+      <div class="value" style="color:var(--accent);">60만 / 100만</div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-label">부채 현황</div>
+    <div class="fin-row"><div class="label">기업은행 (거치중)</div><div class="value negative">928만</div></div>
+    <div class="fin-row"><div class="label">카드론 (월 51만 상환)</div><div class="value negative">1,431만</div></div>
+    <div class="fin-row" style="border-top:1px solid var(--red);margin-top:6px;padding-top:6px;">
+      <div class="label" style="font-weight:700;">총 부채</div>
+      <div class="value negative">~2,359만</div>
+    </div>
+  </div>
+  <div class="rule-box">4월은 저축 0. 파일럿 월이니 데이터 수집이 우선. 연말 목표: <strong>325만</strong></div>
+</div>
+
+<!-- STOCK -->
+<div class="section" id="stock">
+  <div class="section-title"><span class="icon">📈</span><h2>주식 — PADO 규율</h2></div>
+  <div class="card">
+    <div class="card-label">매매 5대 원칙 🔴</div>
+    <div class="principle"><div class="p-num">1</div><div class="p-text"><strong>PADO 시그널 종목만</strong> 매매한다. 시그널 밖 = 존재하지 않는다.</div></div>
+    <div class="principle"><div class="p-num">2</div><div class="p-text"><strong>D+2~3 눌림목만</strong> 진입한다. D+1 즉시 진입 = 뇌동매매다.</div></div>
+    <div class="principle"><div class="p-num">3</div><div class="p-text"><strong>손절 -5% 자동 설정.</strong> 예외 없다.</div></div>
+    <div class="principle"><div class="p-num">4</div><div class="p-text"><strong>원금 80만 고정.</strong> 추가 입금 금지 (6월 재판단).</div></div>
+    <div class="principle"><div class="p-num">5</div><div class="p-text"><strong>하루 1종목만.</strong> 분산 금지.</div></div>
+  </div>
+  <div class="card">
+    <div class="card-label">주간 매매 리듬</div>
+    <div class="ex-row"><div class="ex-name">월</div><div class="ex-set" style="color:var(--red);">리뷰만. 매수❌</div></div>
+    <div class="ex-row"><div class="ex-name">화</div><div class="ex-set">D+2 확인 → 종가 매수</div></div>
+    <div class="ex-row"><div class="ex-name">수</div><div class="ex-set">홀딩 or 대기</div></div>
+    <div class="ex-row"><div class="ex-name">목</div><div class="ex-set">D+3 확인</div></div>
+    <div class="ex-row"><div class="ex-name">금</div><div class="ex-set" style="color:var(--accent);">주간 리뷰 📋</div></div>
+  </div>
+  <div class="rule-box danger">컴퓨터 매각 → 주식 투입은 <strong>6월 재판단</strong>. v6 승률 55%+ & 뇌동매매 0건 확인 후.</div>
+</div>
+
+<!-- STUDY -->
+<div class="section" id="study">
+  <div class="section-title"><span class="icon">📚</span><h2>학습</h2></div>
+  <div class="card">
+    <div class="card-label">듀오링고 일본어</div>
+    <div style="font-size:13px;padding:4px 0;">현재: 섹션1 유닛8 / 360일 연속</div>
+    <div style="font-size:13px;padding:4px 0;">학습 시간: 점심 15분 + 족욕 5분 = <strong>일 20분</strong></div>
+    <div style="margin-top:10px;">
+      <div class="ex-row"><div class="ex-name">~6월</div><div class="ex-set">섹션1 완료</div></div>
+      <div class="ex-row"><div class="ex-name">~9월</div><div class="ex-set">섹션2 중반</div></div>
+      <div class="ex-row"><div class="ex-name">~11월</div><div class="ex-set">여행 실전 회화</div></div>
+    </div>
+    <div class="rule-box success" style="margin-top:10px;">구독 갱신 ✅ (연 10만 = 월 8,333원. 여행 목표 있으니 투자 가치 있음)</div>
+  </div>
+  <div class="card">
+    <div class="card-label">주식 공부</div>
+    <div class="ex-row"><div class="ex-name">수요일 메인타임</div><div class="ex-set">유목민 복습·차트</div></div>
+    <div class="ex-row"><div class="ex-name">목요일 메인타임</div><div class="ex-set">재무제표·DART</div></div>
+    <div class="ex-row"><div class="ex-name">휴무일</div><div class="ex-set">백테스트 2시간</div></div>
+  </div>
+</div>
+
+<!-- CHECKLIST -->
+<div class="section" id="check">
+  <div class="section-title"><span class="icon">✅</span><h2>일일 체크리스트</h2></div>
+  <div class="card">
+    <div class="check-item"><div class="check-num">1</div><div class="check-box" onclick="this.classList.toggle('checked')"></div><div>인바디 측정</div></div>
+    <div class="check-item"><div class="check-num">2</div><div class="check-box" onclick="this.classList.toggle('checked')"></div><div>23:20 이전 취침</div></div>
+    <div class="check-item"><div class="check-num">3</div><div class="check-box" onclick="this.classList.toggle('checked')"></div><div>야식 안 먹음 (금 제외)</div></div>
+    <div class="check-item"><div class="check-num">4</div><div class="check-box" onclick="this.classList.toggle('checked')"></div><div>편의점 안 감</div></div>
+    <div class="check-item"><div class="check-num">5</div><div class="check-box" onclick="this.classList.toggle('checked')"></div><div>듀오링고 15분 실학습</div></div>
+    <div class="check-item"><div class="check-num">6</div><div class="check-box" onclick="this.classList.toggle('checked')"></div><div>귀갓길 직행</div></div>
+    <div class="check-item"><div class="check-num">7</div><div class="check-box" onclick="this.classList.toggle('checked')"></div><div>물 1.5L 이상</div></div>
+    <div class="check-item"><div class="check-num">8</div><div class="check-box" onclick="this.classList.toggle('checked')"></div><div>소비 한도 이내</div></div>
+  </div>
+  <div class="card">
+    <div class="card-label">등급 시스템</div>
+    <div class="reward-row"><div><span class="rank rank-s">S</span> 8/8</div><div>완벽한 하루</div></div>
+    <div class="reward-row"><div><span class="rank rank-a">A</span> 7/8</div><div>훌륭</div></div>
+    <div class="reward-row"><div><span class="rank rank-b">B</span> 6/8</div><div>양호 (최소 기준)</div></div>
+    <div class="reward-row"><div><span class="rank rank-c">C</span> 5/8</div><div>아쉬움</div></div>
+    <div class="reward-row"><div><span class="rank rank-d">D</span> 4↓</div><div>반성 필요</div></div>
+  </div>
+  <div class="card">
+    <div class="card-label">보상 🎁</div>
+    <div class="reward-row"><div>주간 B+</div><div style="color:var(--accent);">🍗 금요일 야식</div></div>
+    <div class="reward-row"><div>월간 B+</div><div style="color:var(--accent);">💰 자기보상 3만원</div></div>
+    <div class="reward-row"><div>월간 A+</div><div style="color:var(--accent);">💰 자기보상 5만원</div></div>
+    <div class="reward-row"><div>S등급 10일+/월</div><div style="color:var(--s-rank);">🏆 특별보상 10만원</div></div>
+    <div class="reward-row"><div>분기 체중 달성</div><div style="color:var(--s-rank);">🏆 보상 15만원</div></div>
+  </div>
+</div>
+
+<!-- QUARTERS -->
+<div class="section" id="quarter">
+  <div class="section-title"><span class="icon">🎯</span><h2>분기 마일스톤</h2></div>
+  <div class="card">
+    <div class="card-label">Q2 (4~6월) 기초 다지기</div>
+    <div class="quarter">
+      <div class="q-item"><div class="q-label">체중</div><div class="q-value">83kg</div><div class="q-min">최소 85kg↓</div></div>
+      <div class="q-item"><div class="q-label">운동</div><div class="q-value">36회</div><div class="q-min">최소 24회</div></div>
+      <div class="q-item"><div class="q-label">저축</div><div class="q-value">115만</div><div class="q-min">최소 50만</div></div>
+      <div class="q-item"><div class="q-label">PADO</div><div class="q-value">승률55%</div><div class="q-min">최소 50%</div></div>
+      <div class="q-item"><div class="q-label">일본어</div><div class="q-value">섹션1끝</div><div class="q-min">유닛20</div></div>
+      <div class="q-item"><div class="q-label">병원</div><div class="q-value">3곳</div><div class="q-min">손목1곳</div></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-label">Q3 (7~9월) 성장기</div>
+    <div class="quarter">
+      <div class="q-item"><div class="q-label">체중</div><div class="q-value">80kg</div><div class="q-min">최소 82kg</div></div>
+      <div class="q-item"><div class="q-label">운동</div><div class="q-value">턱걸이3회</div><div class="q-min">밴드5×10</div></div>
+      <div class="q-item"><div class="q-label">저축</div><div class="q-value">235만</div><div class="q-min">170만</div></div>
+      <div class="q-item"><div class="q-label">여행</div><div class="q-value">항공+숙소</div><div class="q-min">항공만</div></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-label">Q4 (10~12월) 수확기</div>
+    <div class="quarter">
+      <div class="q-item"><div class="q-label">체중</div><div class="q-value">78kg</div><div class="q-min">80kg</div></div>
+      <div class="q-item"><div class="q-label">저축</div><div class="q-value">325만</div><div class="q-min">220만</div></div>
+      <div class="q-item"><div class="q-label">🇯🇵 여행</div><div class="q-value">11/7~</div><div class="q-min">4박5일!</div></div>
+      <div class="q-item"><div class="q-label">주식</div><div class="q-value">+50만</div><div class="q-min">원금유지</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- WALL POSTER -->
+<div class="wall-poster">
+  <h3>📌 WALL POSTER</h3>
+  <div class="wall-line"><span class="wl-label">【아침】</span> 인바디 → 물 → 출발</div>
+  <div class="wall-line"><span class="wl-label">【밤】</span> 23:10 폰 내려놓기 → 23:20 취침</div>
+  <div class="wall-line"><span class="wl-label">【식단】</span> 21시 이후 금식 (금요일 제외). 밥은 먹는다.</div>
+  <div class="wall-line"><span class="wl-label">【운동】</span> 화·목·토. 매일 아닌 주3회. 손목 아프면 하체만.</div>
+  <div class="wall-line"><span class="wl-label">【주식】</span> PADO만. D+2~3만. 원금 80만 고정.</div>
+  <div class="wall-line"><span class="wl-label">【소비】</span> 4월 2.5만→5월 2만→6월 1.5만. 귀갓길 직행.</div>
+  <div class="wall-line"><span class="wl-label">【기록】</span> 블로그 하나에 전부.</div>
+  <div class="wall-line"><span class="wl-label">【보상】</span> 주간 B→금야식. 월간 A→5만원.</div>
+  <div class="wall-line" style="border:none;margin-top:8px;color:var(--accent);font-weight:700;">🧪 4월 = 파일럿. 못 지킨 날 = 데이터.</div>
+</div>
+
+<div class="footer">
+  <div>My Life RPG Master Plan v1.0</div>
+  <div style="margin-top:4px;">311일 블로그 데이터 기반 · Day 312부터 시작</div>
+  <div style="margin-top:8px;color:var(--accent);">완벽이 아니라 B등급(6/8)을 꾸준히.</div>
+</div>
+
+</div>
+</body>
+</html>
